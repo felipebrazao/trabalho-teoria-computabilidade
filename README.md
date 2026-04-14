@@ -1,18 +1,16 @@
 # Programas, Máquinas e Equivalência — Fatorial (n!)
 **Disciplina:** Teoria da Computabilidade  
 **Professor:** Daniel Leal Souza  
-**Turmas:** CC5MA / CC5NA — Semestre 01/2026
+**Turma:** CC5NA — Semestre 01/2026
 
 ---
 
 ## Integrantes da equipe
 
-| Nome | Matrícula |
-|------|-----------|
-| (preencher) | (preencher) |
-| (preencher) | (preencher) |
-| (preencher) | (preencher) |
-| (preencher) | (preencher) |
+| Nome |
+|------|
+| Felipe Vieira Brazão e Silva |
+| Andrey De Matos Gonçalves |
 
 ---
 
@@ -192,7 +190,7 @@ Este trabalho utilizou **GitHub Copilot (Claude Sonnet 4.6)** como ferramenta de
 
 | Finalidade | Uso |
 |------------|-----|
-| Geração do código-fonte | Todos os 5 arquivos de código foram gerados com apoio da IA |
+| Geração do código-fonte | Todos os 5 arquivos de código foram gerados pelos alunos com apoio de revisão de IA |
 | Estruturação do repositório | Organização de pastas e README |
 | Modelagem da Máquina de Traços | Lógica de simulação e formato de saída |
 
