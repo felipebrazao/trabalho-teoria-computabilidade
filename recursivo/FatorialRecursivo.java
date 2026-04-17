@@ -1,44 +1,55 @@
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
-/**
- * FatorialRecursivo.java
- * Programa Recursivo — Fatorial (n!)
- * Teoria da Computabilidade — AV1
- *
- * Implementação recursiva: o método fatorial() chama a si próprio,
- * reduzindo o problema a um subproblema menor até atingir a condição-base.
- *
- * Condição-base de parada: n = 0  →  fatorial(0) = 1
- * Caso recursivo:          n > 0  →  fatorial(n) = n * fatorial(n - 1)
- *
- * Compilar: javac FatorialRecursivo.java
- * Executar: java  FatorialRecursivo
- */
 public class FatorialRecursivo {
 
-    /**
-     * Calcula n! recursivamente.
-     *
-     * @param n inteiro não-negativo
-     * @return  n!
-     */
-    public static long fatorial(int n) {
-        // ── Condição-base de parada ──────────────────────────────────
+    public static long fatorial(int n, List<String> trace) {
+        trace.add("(call,(" + n + ",0))");
         if (n == 0) {
+            trace.add("(base,(0,1))");
             return 1;
         }
-        // ── Chamada recursiva ────────────────────────────────────────
-        return n * fatorial(n - 1);
+        long sub = fatorial(n - 1, trace);
+        long resultado = (long) n * sub;
+        trace.add("(ret,(" + n + "," + resultado + "))");
+        return resultado;
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
+        Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
 
         System.out.print("Digite n: ");
         int n = sc.nextInt();
         sc.close();
 
-        long resultado = fatorial(n);
-        System.out.println("Fatorial de " + n + " = " + resultado);
+        List<String> trace = new ArrayList<>();
+
+        long resultado = fatorial(n, trace);
+
+        String sep = "=".repeat(68);
+        System.out.println("\n" + sep);
+        imprimirTrace(trace);
+        System.out.println("\n  > Resultado:  acc = " + resultado
+                         + "   (|trace| = " + trace.size() + " passos)");
+        System.out.println(sep);
+    }
+
+    private static void imprimirTrace(List<String> passos) {
+        int porLinha = 4;
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < passos.size(); i++) {
+            sb.append(passos.get(i));
+            if (i < passos.size() - 1) {
+                sb.append(" -> ");
+                if ((i + 1) % porLinha == 0) {
+                    sb.append("\n  ");
+                }
+            }
+        }
+        System.out.println("  " + sb);
     }
 }
