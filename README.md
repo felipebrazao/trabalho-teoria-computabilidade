@@ -368,7 +368,7 @@ Este trabalho utilizou **GitHub Copilot (Claude Sonnet 4.6)** como ferramenta de
 
 | Finalidade | Uso |
 |------------|-----|
-| Geração do código-fonte | Todos os 5 arquivos de código foram gerados pelos alunos com apoio de revisão de IA |
+| Geração do código-fonte | Todos os 5 arquivos de código foram gerados pelos alunos, com apoio de revisão de IA |
 | Estruturação do repositório | Organização de pastas e README |
 | Modelagem da Máquina de Traços | Lógica de simulação e formato de saída |
 
